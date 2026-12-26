@@ -35,15 +35,18 @@
 {\fontsize{19bp}{23bp}\selectfont\bfseries Maximal Tjurina line arrangements\\ in the quadratic range\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 1.0, 26 December 2026
+\vspace{3pt}Version 2.0, 26 December 2026
 \end{center}
 
 \noindent\textbf{Abstract.}
 We prove the line-arrangement part of Dimca and Sticlaru's
-Conjecture~1.2 in the range \(d\ge C(d-r)^2\) for an absolute
-constant \(C\), where \(d\) is the degree and \(r\) the minimal
-degree of a Jacobian relation. More precisely, for \(k=d-r\) large
-the threshold is \(2k^2+O(k^{5/3})\) for odd \(k\) and
+Conjecture~1.2 for \(2k\le d\le5k-4\) and for \(d\ge Ck^2\), where
+\(d\) is the degree, \(k=d-r\ge2\), \(r\) is the minimal degree
+of a Jacobian relation and \(C\) is absolute. The first range
+extends Sticlaru's interval ending at \(4k-6\) by using a third
+family of parallel lines on a modified grid. Together with the
+known cases of small \(k\), this settles every degree through
+\(201\). For large \(k\) the threshold in the second range is \(2k^2+O(k^{5/3})\) for odd \(k\) and
 \(7k^2/2+O(k^{5/3})\) for even \(k\). This gives all sufficiently
 large degrees for every fixed \(k\ge2\). We also give an explicit
 threshold for each \(k\). We turn the obstruction to maximality into
@@ -115,7 +118,25 @@ each interval
 The arrangement at \(B\) consists of the joins of \(k\) general points.
 \end{theorem}
 
-These two results leave intermediate degrees open in general.
+We next extend the known interval starting at \(2k\). On a grid
+of \(k-1\) rows and \(k-1\) columns we use the same two diagonal
+directions for both parities of \(k\). Stopping one family early
+for odd \(k\) makes a third direction work in every case.
+
+\begin{theorem}\label{thm:low}
+For every \(k\ge5\) and \(2k\le d\le5k-4\) there is a maximal
+Tjurina line arrangement of type \((d,d-k)\) with integer
+coefficients.
+\end{theorem}
+
+For \(k\le40\) all degrees \(d\ge 2k\) are known by
+\cite[Theorem A]{St}. For \(k\ge41\), we have \(5k-4\ge201\).
+Thus the line-arrangement assertion holds in every degree through
+\(201\). For comparison, the intervals stated above already cover
+degrees through \(161\), using \(4k-3\) at \(k=41\) and
+\(4k-6\) for \(k\ge42\).
+
+The three theorems leave intermediate degrees open in general.
 The difficulty in increasing \(d\) indefinitely with \(k\) fixed is
 that a point of multiplicity \(k-1\) permits one further general line
 through that point, after which it has multiplicity \(k\).
@@ -141,6 +162,187 @@ vertices as double points of a complete arrangement using
 only \(O(q^{3/4})\) of its original vertices. The theorem on
 almost equal prime summands of Matomäki, Maynard and Shao then
 supplies the required variation of \(q\).
+
+\section{Three additional directions in the grid}\label{sec:third}
+
+We first prove the low-degree assertion. Put \(n=N=k-2\).
+Start with the arrangement \(\cA_0\) consisting of the line at
+infinity and
+\[
+                     x=i,\quad y=i\qquad (0\le i\le n).
+\]
+This is the free arrangement of type \((2k-1,k-1)\) in
+\cite[Lemma 2.2]{St}. On a new line the excess is the sum of
+\(m_P-1\) over the old intersection points on that line.
+By \cite[Proposition 4.3]{ADS}, adding a line of excess \(n\)
+at any step preserves maximality and increases both \(d\) and \(r\)
+by one. In a new parallel family the \(j\)-th line already receives
+\(j-1\) at infinity, and the preceding parallel lines have no
+effect on its finite excess. Thus we need finite excess
+\(n,n-1,\ldots\) in that order, as in \cite[Lemma 4.1]{St}.
+
+\subsection{The first two families}
+
+Write \(n=2m+p\) with \(p\in\{0,1\}\), and put \(b=n-m-1\).
+Use the following two families in order:
+\begin{align}
+ y-x&=c,\qquad c=1,\ldots,2m,\label{eq:diag}\\
+ x+y&=e,\qquad
+ e=b,b-1,\ldots,0,\ -1-p,-3-p,\ldots,-2b+1-p .
+ \label{eq:anti}
+\end{align}
+The negative part has \(b\) terms. For even \(n\) these are
+Sticlaru's first two families \cite[Propositions 4.2 and 4.3]{St}.
+For odd \(n\) we stop the first family one line earlier, and use
+the same two slopes in both parities.
+
+The finite excess in \eqref{eq:diag} is \(n+1-c\). A line in
+\eqref{eq:anti} with \(0\le e\le b\) has \(e+1\) grid points.
+In addition there is one contribution from each diagonal with
+\(c\equiv e\bmod 2\). Indeed \(y=(e+c)/2\) then lies in the
+horizontal range, and the diagonal adds one to the excess whether
+or not the vertical line is also present. This gives \(e+1+m\).
+For \(e=-1-p-2j\), \(0\le j<b\), only the diagonals of matching
+parity with \(c\ge -e\) contribute, giving \(m-j\).
+Thus the second family also begins at \(n\) and decreases by one.
+The two new points at infinity have multiplicities \(k-1,k-2\)
+in some order. There are \(4k-6\) lines in total. Denote the
+resulting arrangement by \(\cA_2\).
+
+\subsection{The finite excess on lines of slope three}
+
+\begin{proposition}\label{prop:third}
+For every \(n\ge3\), the finite excess \(J(n,c)\) on
+\(y=3x+c\) relative to \(\cA_2\) takes every integer value from
+\(0\) through \(n\) as \(c\) ranges through the integers.
+\end{proposition}
+
+\begin{proof}
+We reduce the claim to finitely many integer inequalities. The
+accompanying file \texttt{third\_hub.py} checks them using only the
+Python standard library. We give the reduction and all bounds here.
+
+The old affine intersections have integral or half-integral
+abscissa. Write \(x=l+h/2\) with \(l\in\mathbb Z\) and \(h=0,1\).
+For a fixed \(h\) keep a list of intervals of integers \(l\) as
+follows:
+\begin{align*}
+   &1\le 2x+c\le2m,\qquad 0\le4x+c\le b,\\
+   &-2b+1-p\le4x+c\le-1-p
+                    &&\text{if }c+1+p\equiv0\bmod2,\\
+   &0\le x\le n,\qquad 0\le3x+c\le n&&\text{if }h=0 .
+\end{align*}
+Each membership represents one old line through the point.
+Consequently \(J(n,c)\) is the sum of \(\max(0,M-1)\) over both
+lists and all integers \(l\), where \(M\) is the number of intervals
+containing \(l\) in that list. Other abscissas can give no positive
+contribution.
+
+For \(3\le n<96\) compute the excess directly as the size of the
+following multiset minus the size of its support:
+\[
+ \{12i\}_{i=0}^n,\quad \{4(i-c)\}_{i=0}^n,\quad
+ \{6(i-c)\}_{i=1}^{2m},\quad \{3(e-c)\}_{e\ {\rm in}\ \eqref{eq:anti}} .
+\]
+These are twelve times the abscissas at which the old affine lines
+meet the new one. For each such \(n\), the test over
+\(-6n\le c\le8n\) contains the required values and agrees with
+the interval calculation.
+
+For the remaining integers write
+\[
+       n=24q+r_0,\qquad c=12t+s_0,\qquad
+       0\le r_0<24,\quad 0\le s_0<12,\quad q\ge4 .
+\]
+A condition \(a\le dx+c\le z_0\) gives a half-open interval with
+endpoints
+\[
+   -\left\lfloor\frac{2c+hd-2a}{2d}\right\rfloor,\qquad
+       1+\left\lfloor\frac{2z_0-2c-hd}{2d}\right\rfloor .
+\]
+For the fixed residues the endpoints are integral affine functions
+of \(q,t\). In fact the increments of \(a,z_0,c\) under a unit
+change of \(q\) or \(t\) are divisible by the corresponding \(d\).
+Thus each endpoint is recovered from the three evaluations
+\((q,t)=(0,0),(1,0),(0,1)\), used solely for its coefficients.
+
+For each difference \(Aq+Bt+C\) of endpoints in the same list
+with \(B\ne0\), the check gives \(B\mid A\). Make two cuts
+\[
+             t=-\frac AB q+\lfloor-C/B\rfloor+\epsilon,
+                    \qquad \epsilon=0,1 .
+\]
+For \(B=0,\ A\ne0\) the check gives \(A(4A+C)>0\).
+The distinct cuts, sorted lexicographically by slope and constant,
+are strictly ordered at \(q=4\), hence for all \(q\ge4\).
+Between consecutive cuts, including the left and excluding the
+right, the order of the endpoints is fixed on integer inputs.
+The two cuts isolate a possible integer equality. The unbounded
+end intervals may be discarded as only a sufficient set of
+intercepts is required.
+
+With endpoints sorted, sum the distances between consecutive
+endpoints with the weights \(\max(0,M-1)\) just described.
+This makes \(J\) affine in \(q,t\) on each strip. For fixed \(q\),
+as \(t\) runs through that strip the result is an arithmetic
+progression
+\begin{equation}\label{eq:aps}
+    [a q+b_1,\ c_1 q+d_1]\quad\text{of step } g
+\end{equation}
+with both endpoints included. The step is the absolute coefficient
+of \(t\), or zero for an identically singleton progression.
+The checks give \(g\mid60\) whenever \(g>0\).
+
+It remains to verify coverage by these progressions for every \(q\).
+Let
+\[
+ q=q_0+60u,\quad 4\le q_0\le63,\qquad
+ j=j_0+60v,\quad 0\le j_0<60,\qquad u\ge0 .
+\]
+For each fixed \(r_0,q_0,j_0\) we need all integers
+\[
+       0\le v\le24u+\left\lfloor(24q_0+r_0-j_0)/60\right\rfloor .
+\]
+Use \eqref{eq:aps} only when \(a q_0+b_1-j_0\) is divisible by
+\(g\), using \(60\) for a singleton. It covers the interval
+\[
+  au+w\le v\le c_1u+z_1,\qquad
+  w=\left\lceil\frac{a q_0+b_1-j_0}{60}\right\rceil,\quad
+  z_1=\left\lfloor\frac{c_1 q_0+d_1-j_0}{60}\right\rfloor .
+\]
+Start with the empty certified prefix ending at \(-1\). If coverage
+is known through \(Hu+M\), an interval with \(a\le H,\ w\le M+1\)
+certifies coverage through \(c_1 u+z_1\). This implication holds
+even at parameters where that interval is empty, since its end
+is then within the previous prefix or negative. Retain the old
+prefixes as well. Each new end is selected from a finite list.
+The test reaches \(H\ge24\) and
+\(M\ge\lfloor(24q_0+r_0-j_0)/60\rfloor\) in all
+\(24\cdot60^2=86\,400\) residue classes, with \(1\,908\,415\)
+distinct intervals counted across the classes after the indicated
+filtering and removal of intervals empty for every \(u\).
+This certifies the full unbounded range.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:low}]
+Use Proposition~\ref{prop:third} to choose one intercept for each
+finite excess \(n,n-1,\ldots,0\), in that order. Each added line
+then has total excess \(n\). They add \(n+1=k-1\) lines to
+\(\cA_2\), bringing the degree to \(5k-7\).
+
+Three more additions are possible. Denote by \(P,Q\) the points
+at infinity of the two diagonal directions, ordered so that their
+multiplicities are \(k-1,k-2\), respectively. Fix a vertical grid
+line \(V\), and take a general rational point \(R\) on \(V\).
+The lines \(PR,QR\) avoid all old intersections other than
+\(P,Q\), respectively. Indeed, neither direction is vertical, so
+each unwanted incidence excludes only one choice of \(R\). Add
+\(PR\), of excess \(k-2\) at \(P\), then \(QR\), of excess \(k-3\)
+at \(Q\) and one at \(R\). Now \(Q\) has multiplicity \(k-1\),
+so a general rational line through it supplies the last step.
+Clearing denominators gives integer coefficients, and every
+initial segment from degree \(2k\) onward has the required type.
+\end{proof}
 
 \section{Interpolation on the branches}
 
@@ -941,8 +1143,10 @@ to a recognized problem on which substantial progress was possible.
 This led to the study of a uniform range in the Dimca--Sticlaru
 conjecture. Astra, an AI assistant from OpenAI, identified the
 problem, developed the interpolation argument and the constructions,
-proved the independence and incidence statements, checked examples
-by exact computation and drafted the manuscript.
+proved the independence and incidence statements, and drafted the
+manuscript. For this revision Astra also constructed the third
+family of parallel lines and wrote the integer verification for its
+full range of parameters.
 
 \begin{thebibliography}{9}
 \bibitem{ADS}
@@ -975,4 +1179,3 @@ R. Wenger, Extremal graphs with no \(C^4\)'s, \(C^6\)'s, or
 113--116.
 \end{thebibliography}
 \end{document}
-

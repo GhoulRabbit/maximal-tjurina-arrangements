@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maximal Tjurina line arrangements in the quadratic range · Zirun Nie</title>
-<meta name="description" content="For every defect k = d − r ≥ 2, we prove the line-arrangement part of the Dimca–Sticlaru conjecture in all degrees d ≥ Ck² for an absolute C. The arrangements can be defined over the rationals.">
+<meta name="description" content="For k = d − r ≥ 2 we prove the Dimca–Sticlaru line-arrangement conjecture for 2k ≤ d ≤ 5k − 4 and for d ≥ Ck². With the known small k cases this settles all degrees through 201.">
 <meta name="citation_title" content="Maximal Tjurina line arrangements in the quadratic range">
 <meta name="citation_author" content="Nie, Zirun">
 <meta name="citation_publication_date" content="2026/12/26">
@@ -37,18 +37,18 @@ pre{background:#eff3f1;padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere;
 h1,h2,p,li{overflow-wrap:anywhere}ul{padding-left:1.2em}li{margin:.12em 0}.cite{padding:1.2em;background:#f1f5f3}a{overflow-wrap:anywhere}</style>
 </head>
 <body><main>
-<header><p class="series"><a href="https://ghoulrabbit.github.io/">Research preprints</a> · Version 1.0</p>
+<header><p class="series"><a href="https://ghoulrabbit.github.io/">Research preprints</a> · Version 2.0</p>
 <h1>Maximal Tjurina line arrangements in the quadratic range</h1>
 <p>Zirun Nie · Qiuzhen College, Tsinghua University · 26 December 2026</p></header>
-<nav><a href="paper.pdf">Read the PDF</a><a href="paper.tex">Source</a><a href="https://github.com/GhoulRabbit/maximal-tjurina-arrangements/tree/v1.0">Version 1.0</a><a href="https://github.com/GhoulRabbit/maximal-tjurina-arrangements">Repository</a></nav>
-<p>For every defect k = d − r ≥ 2, we prove the line-arrangement part of the Dimca–Sticlaru conjecture in all degrees d ≥ Ck² for an absolute C. The arrangements can be defined over the rationals.</p>
+<nav><a href="paper.pdf">Read the PDF</a><a href="paper.tex">Source</a><a href="https://github.com/GhoulRabbit/maximal-tjurina-arrangements/tree/v2.0">Version 2.0</a><a href="https://github.com/GhoulRabbit/maximal-tjurina-arrangements">Repository</a></nav>
+<p>For k = d − r ≥ 2 we prove the Dimca–Sticlaru line-arrangement conjecture for 2k ≤ d ≤ 5k − 4 and for d ≥ Ck². With the known small k cases this settles all degrees through 201.</p>
 <h2>Original problem</h2>
 <p><a href="https://arxiv.org/pdf/1901.05915#page=3">Dimca and Sticlaru, Conjecture 1.2</a></p>
-<p>For which degrees d and minimal Jacobian relation degrees r can a line arrangement attain the du Plessis–Wall upper bound on the total Tjurina number?</p><p>Put k = d − r. For large k, sufficient degree thresholds are 2k² + O(k^{5/3}) for odd k and 7k²/2 + O(k^{5/3}) for even k. An independent construction gives an explicit bound for each k ≥ 5. Interpolation at ordinary double points allows all edges of a regular graph to be added at once.</p>
-<section lang="zh"><h2>二次范围内的极大 Tjurina 直线构型</h2><p>平面上 d 条直线的雅可比关系最低次数为 r，令 k = d − r。对每个 k ≥ 2，我们在 d ≥ Ck² 的整个范围构造了达到 Tjurina 数上界的有理直线构型。此前全次数构造已覆盖 k ≤ 40。一般情形的中间区间仍有空缺。</p></section>
+<p>For which degrees d and minimal Jacobian relation degrees r can a line arrangement attain the du Plessis–Wall upper bound on the total Tjurina number?</p><p>For large k, sufficient thresholds in the upper range are 2k² + O(k^{5/3}) for odd k and 7k²/2 + O(k^{5/3}) for even k. Interpolation on the branches allows an entire regular graph to be added at once. At the other end a third direction on a modified grid extends the interval starting at 2k, with a finite integer certificate valid for all k. The arrangements are rational.</p><p><a href="https://github.com/GhoulRabbit/maximal-tjurina-arrangements/tree/v1.0">First edition</a> · <a href="https://github.com/GhoulRabbit/maximal-tjurina-arrangements/blob/v2.0/README.md">Scope of verification</a></p>
+<section lang="zh"><h2>二次范围内的极大 Tjurina 直线构型</h2><p>平面上 d 条直线的雅可比关系最低次数为 r，令 k = d − r。第 2 版将从 2k 起的连续范围延伸到 5k − 4，连同 k ≤ 40 的已知结论，覆盖了所有 d ≤ 201 的情形。首版已证明 d ≥ Ck² 时存在达到 Tjurina 数上界的有理直线构型。中间次数仍有空缺。</p></section>
 <h2>Citation</h2>
-<p class="cite">Zirun Nie. Maximal Tjurina line arrangements in the quadratic range. Preprint, version 1.0, 26 December 2026. https://github.com/GhoulRabbit/maximal-tjurina-arrangements/tree/v1.0</p>
+<p class="cite">Zirun Nie. Maximal Tjurina line arrangements in the quadratic range. Preprint, version 2.0, 26 December 2026. https://github.com/GhoulRabbit/maximal-tjurina-arrangements/tree/v2.0</p>
 <p><a href="CITATION.cff">Citation file</a> · <a href="SHA256SUMS">File checksums</a></p>
-<h2>Finite checks</h2><ul><li><a href="check.py">check.py</a></li><li><a href="checks.txt">checks.txt</a></li></ul>
-<footer><a href="https://github.com/GhoulRabbit/maximal-tjurina-arrangements/blob/v1.0/README.md">Notes and verification</a> · <a href="https://ghoulrabbit.github.io/zh/">论文总目</a></footer>
+<h2>Finite checks</h2><ul><li><a href="check.py">check.py</a></li><li><a href="checks.txt">checks.txt</a></li><li><a href="third_hub.py">third_hub.py</a></li><li><a href="third_hub.txt">third_hub.txt</a></li></ul>
+<footer><a href="https://github.com/GhoulRabbit/maximal-tjurina-arrangements/blob/v2.0/README.md">Notes and verification</a> · <a href="https://ghoulrabbit.github.io/zh/">论文总目</a></footer>
 </main></body></html>

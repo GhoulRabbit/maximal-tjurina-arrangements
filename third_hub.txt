@@ -1,0 +1,2 @@
+direct comparisons and coverage for n = 3,...,95 passed
+classes 86400 intervals 1908415 all covered for n >= 96
