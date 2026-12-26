@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the preprint using the preferred citation."
+type: software
+title: "Maximal Tjurina line arrangements in the quadratic range"
+authors:
+  - family-names: Nie
+    given-names: Zirun
+    affiliation: "Qiuzhen College, Tsinghua University"
+version: "1.0"
+date-released: "2026-12-26"
+repository-code: "https://github.com/GhoulRabbit/maximal-tjurina-arrangements"
+url: "https://ghoulrabbit.github.io/maximal-tjurina-arrangements/"
+preferred-citation:
+  type: report
+  title: "Maximal Tjurina line arrangements in the quadratic range"
+  authors:
+    - family-names: Nie
+      given-names: Zirun
+  year: 2026
+  month: 12
+  version: "1.0"
+  url: "https://github.com/GhoulRabbit/maximal-tjurina-arrangements/tree/v1.0"

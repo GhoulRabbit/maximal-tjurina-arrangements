@@ -1,0 +1,978 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,needspace,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cQ}{\mathcal Q}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\mdr}{mdr}
+\DeclareMathOperator{\AR}{AR}
+\DeclareMathOperator{\coker}{coker}
+\hypersetup{pdftitle={Maximal Tjurina line arrangements in the quadratic range},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Maximal Tjurina line arrangements\\ in the quadratic range\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 26 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+We prove the line-arrangement part of Dimca and Sticlaru's
+Conjecture~1.2 in the range \(d\ge C(d-r)^2\) for an absolute
+constant \(C\), where \(d\) is the degree and \(r\) the minimal
+degree of a Jacobian relation. More precisely, for \(k=d-r\) large
+the threshold is \(2k^2+O(k^{5/3})\) for odd \(k\) and
+\(7k^2/2+O(k^{5/3})\) for even \(k\). This gives all sufficiently
+large degrees for every fixed \(k\ge2\). We also give an explicit
+threshold for each \(k\). We turn the obstruction to maximality into
+an interpolation problem for differentials on the lines. This allows
+simultaneous addition of the edges of a regular graph on ordinary
+double points. For complete graphs the key is a cancellation in a
+symmetric power of the universal quotient bundle. For cyclic graphs we
+use interpolation at roots of unity and reduction modulo a prime.
+The arrangements can be chosen over \(\Q\).
+
+\section{The range of degrees}
+
+For a reduced homogeneous equation \(f\in\C[x,y,z]\) of degree \(d\),
+write \(\AR(f)_j\) for the space of triples of forms of degree \(j\)
+satisfying \(a f_x+b f_y+c f_z=0\), and let \(\mdr(f)\) be the first
+degree in which this space is nonzero. The total Tjurina number
+\(\tau\) is the sum of the dimensions of the local algebras
+\(\cO_{X,P}/(g,g_x,g_y)\) at the singular points, where \(g\)
+is a local equation in coordinates \(x,y\) on \(X=\PP^2_{\C}\).
+When \(r=\mdr(f)\ge d/2\), du Plessis and Wall \cite{DPW} bound
+this number by
+\begin{equation}\label{eq:wall}
+ \tau_{\max}(d,r)=(d-1)(d-r-1)+r^2-\binom{2r-d+2}{2}.
+\end{equation}
+A curve attaining this bound is called maximal Tjurina of type \((d,r)\).
+
+Dimca and Sticlaru \cite[Conjecture~1.2]{DS} asked for such a curve
+for \(d\ge3\) and \(d/2\le r\le d-1\), with a line arrangement whenever
+\(r\le d-2\). The last case \(r=d-1\) is realized by nodal rational
+curves \cite[Proposition~4.8]{DS}. For line arrangements put
+\[
+ k=d-r,\qquad N=k-2,\qquad G=\binom N2,\qquad B=\binom k2,\qquad h=k-3 .
+\]
+Abe, Dimca and Sticlaru \cite{ADS} proved the assertion for \(k\le4\),
+for \(2k\le d\le3k-2\), and in further ranges including \(d\le4k-3\)
+for odd \(k\). Sticlaru \cite[Theorems A and C]{St}
+extended the all-degree result to \(k\le40\) and obtained the interval
+\(2k\le d\le4k-6\) for all \(k\ge5\). In particular, the previously
+known results left an infinite set of degrees at every \(k>40\).
+
+\begin{theorem}\label{thm:quadratic}
+There is an absolute constant \(C\) such that, for every \(k\ge2\)
+and every \(d\ge Ck^2\), there is a maximal Tjurina line arrangement
+over \(\Q\) of type \((d,d-k)\).
+For \(k\ge5\), let \(m_0\) be the least odd integer
+at least \(3h+20h^{2/3}\). For all sufficiently large \(k\), one
+can take every degree
+\[
+ d\ge B+\frac{\delta h m_0}{2},\qquad
+ \delta=\begin{cases}1&\text{if \(k\) is odd},\\
+                     2&\text{if \(k\) is even}.\end{cases}
+\]
+\end{theorem}
+
+The next theorem gives a bound with no unspecified constants or
+lower cutoffs. Its proof uses only complete graphs.
+
+\begin{theorem}\label{thm:main}
+For each \(k\ge5\) there are maximal Tjurina arrangements of type
+\((d,d-k)\) over \(\Q\) for every
+\begin{equation}\label{eq:main}
+ d\ge B+N+\lfloor N/2\rfloor G .
+\end{equation}
+There are also such arrangements for \(B\le d\le B+k\) and throughout
+each interval
+\begin{equation}\label{eq:early}
+ B+N+sG\le d\le B+N+sG+sN+2,\qquad 1\le s\le N-1 .
+\end{equation}
+The arrangement at \(B\) consists of the joins of \(k\) general points.
+\end{theorem}
+
+These two results leave intermediate degrees open in general.
+The difficulty in increasing \(d\) indefinitely with \(k\) fixed is
+that a point of multiplicity \(k-1\) permits one further general line
+through that point, after which it has multiplicity \(k\).
+One needs a way to produce more points of multiplicity \(k-1\).
+
+The usual addition step \cite[Proposition~4.3]{ADS} requires a new
+line to have excess \(N\), where its excess is the sum of \(m_P-1\)
+over the old intersection points on it, with \(m_P\) their old
+multiplicities. A line joining two ordinary double points has excess
+only two. For \(N>2\) this prevents even the first step of adding
+a complete graph on \(N\) double points. Yet the \emph{total} increase
+of the relevant numerical invariant is exactly right. We show that the
+whole set of joins can be added at once. The new points of multiplicity
+\(k-1\) suffice to repeat the construction indefinitely.
+
+For a quadratic threshold we must also control the gaps between
+successive degrees. An \(h\)-regular graph on \(q\) vertices adds
+\(hq/2\) lines and yields \(q\) points for single additions.
+Thus varying \(q\) in bounded steps would fill the gaps.
+Section~\ref{sec:regular} gives graphs of orders \(p\) or \(2p\)
+for primes \(p>h\). Section~\ref{sec:realize} realizes their
+vertices as double points of a complete arrangement using
+only \(O(q^{3/4})\) of its original vertices. The theorem on
+almost equal prime summands of Matomäki, Maynard and Shao then
+supplies the required variation of \(q\).
+
+\section{Interpolation on the branches}
+
+Let \(D\) be the union of the lines of an arrangement \(\cA\) in
+\(X\). At an intersection point \(P\), write \(m_P\) for the
+number of lines through \(P\). Put
+\[
+ E(\cA)=\sum_P\binom{m_P-1}{2}.
+\]
+Here and below the sum is over all intersection points.
+At an \(m\)-fold point the local equation is a product of distinct
+linear factors. Its two partials have no common factor and generate
+an ideal containing the equation by Euler's identity. This gives
+local Tjurina number \((m-1)^2\). Counting pairs of lines gives
+\begin{equation}\label{eq:excess}
+ \tau(D)=\binom d2+E(\cA),\qquad
+ \tau_{\max}(d,d-k)=\binom d2+N(d-k).
+\end{equation}
+We will keep the equality \(E(\cA)=N(d-k)\) and an independent
+linear condition on the arrangement.
+
+Consider the restriction of twisted differentials
+\[
+ \rho:\Omega_X^1(N+1)\longrightarrow
+ \cB:=\bigoplus_{L\in\cA}\Omega_L^1(N+1).
+\]
+Sheaves on lines are viewed as sheaves on \(X\). Each summand is
+isomorphic on its line to \(\cO_L(N-1)\). Let \(\cT=\coker\rho\).
+Its support consists of multiple points, and we write
+\begin{equation}\label{eq:map}
+ J_{\cA}:H^0(X,\cB)\longrightarrow\bigoplus_P\cT_P
+\end{equation}
+for the map which records the failure of the branch differentials to
+come from a common local differential.
+
+\begin{lemma}\label{lem:jets}
+In affine coordinates at an \(m\)-fold point \(P\), parametrize the
+branches by \(P+t v_i\) with nonzero direction vectors \(v_i\).
+Use the same local trivialization of the twist on all branches.
+A collection \(F_i(t)\,dt\) comes from a common local differential
+if and only if, for \(0\le j\le m-3\), the coefficients
+\([t^j]F_i(t)\) are the values at \(v_i\) of a single homogeneous
+binary form of degree \(j+1\). In particular,
+\(\dim_{\C}\cT_P=\binom{m-1}{2}\).
+\end{lemma}
+
+\begin{proof}
+The terms of order \(j\) of an ambient form \(A\,dx+B\,dy\)
+give the polynomial \(v_x A_j(v)+v_y B_j(v)\), and these polynomials
+exhaust the binary forms of degree \(j+1\). Evaluation at \(m\)
+distinct directions has rank \(\min(m,j+2)\) by interpolation on
+\(\PP^1\). Terms of order at least \(m-1\) on any one branch can be
+lifted separately by multiplying a suitable differential by the product
+of the other \(m-1\) line equations. This also proves sufficiency for
+local germs. The sum of the deficiencies is
+\(\sum_{j=0}^{m-3}(m-j-2)=\binom{m-1}{2}\).
+\end{proof}
+
+\begin{proposition}\label{prop:criterion}
+For \(N\ge1\) there is an isomorphism
+\[
+ (\coker J_{\cA})^*\simeq\AR(f)_{d-k-1}.
+\]
+Consequently, if \(d\ge2k\), the two conditions
+\begin{equation}\label{eq:good}
+ E(\cA)=N(d-k),\qquad J_{\cA}\text{ is surjective}
+\end{equation}
+are equivalent to maximality of type \((d,d-k)\).
+\end{proposition}
+
+\begin{proof}
+Put \(\cK=\ker\rho\), and let \(\cV\) be the sheaf of vector fields
+tangent to every line of \(D\). Contraction with a tangent vector
+field takes a form in \(\cK\) to a section vanishing on \(D\).
+The resulting pairing identifies
+\[
+ \cK^\vee=\cV(d-N-1).
+\]
+Indeed, in coordinates centered at any point of \(D\), let \(F\)
+be the product of the \(m\) local linear equations through the point.
+Ignoring twists, the forms \(dF\) and \(y\,dx-x\,dy\) generate the
+kernel. Their coefficient determinant is \(-mF\), and for any
+form vanishing on the tangent directions of the branches both Cramer
+numerators are divisible by every local factor of \(F\).
+The fields \(x\partial_x+y\partial_y\) and
+\(F_y\partial_x-F_x\partial_y\) generate \(\cV\) by the same argument.
+Their pairings with the displayed forms are diagonal with entries \(mF\).
+This proves local freeness and the pairing assertion.
+
+Let \(\mathcal I=\operatorname{im}\rho\).
+Since \(H^1(\cB)=0\), the cokernel in \eqref{eq:map} is \(H^1(\mathcal I)\).
+The Euler sequence gives \(H^1(\Omega_X^1(N+1))=H^2(\Omega_X^1(N+1))=0\),
+so \(H^1(\mathcal I)=H^2(\cK)\). By Serre duality the dual space is
+\(H^0(\cV(d-N-4))\). A section of \(\cV(j-1)\) lifts by the tangent
+Euler sequence to three forms of degree \(j\), since
+\(H^1(\cO_X(j-1))=0\). Their derivation sends \(f\) to a multiple
+\(h f\). Subtracting \(h/d\) times the Euler derivation gives a unique
+Jacobian relation. This proves the isomorphism with \(j=d-N-3=d-k-1\).
+
+Surjectivity now excludes every relation of degree less than \(d-k\)
+by multiplication with forms. The bound \eqref{eq:wall} decreases
+strictly with \(r\ge d/2\), so \eqref{eq:excess} forces equality
+of the minimal degree with \(d-k\). The converse follows from the
+same identities.
+\end{proof}
+
+For later use, suppose a new line passes through one old point of
+multiplicity \(N+1\) and avoids every other old intersection.
+Then \eqref{eq:good} is preserved. Indeed the increase in \(E\) is
+\(N\). Forgetting the new branch induces a surjection of the new
+local obstruction space onto the old one. Its kernel has dimension \(N\).
+With old forms set to zero, Lemma~\ref{lem:jets} forces a compatible
+new form to vanish through order \(N-1\), hence to vanish identically.
+Its \(N\) coefficients therefore supply exactly this kernel.
+This argument works for any finite sequence of such additions.
+
+\section{Simultaneous addition of a complete graph}
+
+Let \(P_1,\ldots,P_N\) be ordinary double points of \(\cA\), with
+no three collinear. Suppose their joins are new lines and that in
+the enlarged arrangement the only intersections involving new lines
+of multiplicity at least three are the prescribed \(P_i\).
+At each \(P_i\) the new multiplicity is \(N+1\).
+In this section \(N\ge3\).
+
+\begin{theorem}\label{thm:joins}
+Suppose \(\cA\) satisfies \eqref{eq:good}.
+If the two old lines through each \(P_i\) are respectively vertical
+and horizontal in a common affine chart, then adding all the joins
+\(P_iP_j\) preserves \eqref{eq:good}. The conclusion also holds on
+a Zariski open set of choices of the \(N\) points and their two old
+directions, containing every such rectangular configuration.
+\end{theorem}
+
+The statement about the open set concerns only the local linear
+conditions at the \(P_i\). It allows a specialization of the two
+directions to prove a determinant nonzero, even if some other parts
+of the arrangement would specialize badly.
+
+\begin{proof}
+The increment in \(E\) is \(N\binom N2=NG\), as required.
+The only additional local conditions occur at the \(P_i\), where the
+old obstruction spaces were zero. Since the old map was onto, it
+suffices to use differentials on the joins, zero on every old line,
+to fill the new obstruction spaces. Both dimensions equal \(NG\).
+We prove injectivity.
+
+Write \(P_i=(x_i,y_i)\), \(v_{ij}=P_j-P_i\) in the affine chart,
+and \(c_{ij}=(x_j-x_i)(y_j-y_i)\).
+The assumptions give \(c_{ij}=c_{ji}\ne0\).
+On the join oriented from \(P_i\) to \(P_j\), let the differential be
+\(F_{ij}(t)\,dt\), where \(X=P_i+t v_{ij}\).
+The affine trivialization identifies the global sections on this
+line with the polynomials in \(t\) of degree at most \(N-1\).
+
+Assume the differentials are compatible at every vertex.
+For the coefficient of \(t^j\) at a vertex, the binary form in
+Lemma~\ref{lem:jets} vanishes in the two coordinate directions.
+Its constant-order contribution is therefore zero, and for \(j\ge1\)
+the binary form is divisible by \(v_xv_y\).
+At the last order \(j=N-1\), the same description holds since a
+binary form of degree \(N\) interpolates arbitrary data on \(N+1\)
+directions. Collecting the resulting homogeneous parts of degrees
+\(0,\ldots,N-2\) at \(P_i\) gives a polynomial \(A_i\) of degree at
+most \(N-2\) such that
+\[
+ F_{ij}(t)=t c_{ij} A_i(P_i+t v_{ij}).
+\]
+Changing to the parameter \(1-t\) reverses the differential. Hence
+\begin{equation}\label{eq:spline}
+ t A_i(X)+(1-t)A_j(X)=0\qquad (X=(1-t)P_i+tP_j).
+\end{equation}
+
+Here is the cancellation which uses all the joins at once.
+Let \(V=\C^3\), and let \(\cQ\) be the universal quotient bundle
+on \(\PP(V)\), with fiber \(V/\langle X\rangle\). Use homogeneous
+representatives of the \(P_i\) with last coordinate one, write
+\(v_i(X)\) for their classes in the fiber, and put
+\([Xij]=\det(X,P_i,P_j)\). Homogenize \(A_i\) to degree \(N-2\).
+On \(P_iP_j\), relation \eqref{eq:spline} says precisely that
+\[
+ A_i(X)v_i(X)=A_j(X)v_j(X).
+\]
+Consider the rational section
+\begin{equation}\label{eq:section}
+ \sum_{i=1}^N
+ \frac{A_i(X)\,v_i(X)^{N-1}}{\prod_{j\ne i}[Xij]}
+ \quad\text{of}\quad \Sym^{N-1}\cQ(-1).
+\end{equation}
+At the generic point of \(P_iP_j\) only the terms \(i,j\) have a pole.
+Write \(v_j=\lambda v_i\) there. The \(j\)-numerator is
+\(\lambda^{N-2}\) times the \(i\)-numerator, and the product of
+the other \(N-2\) denominator factors scales by exactly
+\(\lambda^{N-2}\). The two remaining factors have opposite signs.
+The residues cancel. The lines are distinct, so this checks every
+possible divisor of poles. The section is regular, as one can also
+see by clearing the square-free common denominator in each local
+trivialization.
+
+The quotient sequence of \(\cQ\) gives
+\[
+ 0\longrightarrow \Sym^{N-2}V\otimes\cO_X(-2)
+ \longrightarrow \Sym^{N-1}V\otimes\cO_X(-1)
+ \longrightarrow \Sym^{N-1}\cQ(-1)\longrightarrow0 .
+\]
+The first sheaf has zero first cohomology and the second has no
+sections. Thus \eqref{eq:section} is identically zero.
+Off the joining lines the \(N\) vectors \(v_i\) represent distinct
+directions in a two-dimensional space. Their \((N-1)\)-st powers
+are linearly independent by binary interpolation.
+All \(A_i\) vanish, proving injectivity.
+
+Finally the compatibility problem is a square linear system, with
+coefficients regular on suitable coordinate charts for the directions.
+For example, one may use the coefficients of the binary forms in
+Lemma~\ref{lem:jets} as additional unknowns at orders \(0,\ldots,N-2\).
+Their evaluations are injective at these orders. The determinant is
+nonzero in the rectangular case, which proves the asserted openness.
+\end{proof}
+
+\begin{corollary}\label{cor:complete}
+For \(k\ge5\), the arrangement of all joins of \(k\) general points
+of the plane is maximal Tjurina of type \((B,B-k)\).
+\end{corollary}
+
+\begin{proof}
+Put two of the points at infinity in the vertical and horizontal
+directions. Before adding the joins between the other \(N\) points,
+there are \(2N+1\) lines, namely the line at infinity and the vertical
+and horizontal lines through those points. The two vertices at infinity
+have multiplicity \(N+1\). Thus \(E=2\binom N2=N(2N+1-k)\).
+The map \eqref{eq:map} is onto since at either vertex one can prescribe
+the jets through order \(N-2\) independently on the \(N\) affine lines
+of its pencil, keeping the section on the line at infinity zero.
+Indeed any putative discrepancy on that last line may be removed by
+the restriction of a local ambient differential.
+
+A general configuration has no further triple intersections among
+its joins away from the vertices. For three edges with no common
+vertex this follows at once if two share a vertex, and otherwise
+by varying an endpoint of one of the three edges.
+Theorem~\ref{thm:joins} adds the missing \(G\) lines, giving
+\(2N+1+G=B\). Since \(B\ge2k\), Proposition~\ref{prop:criterion}
+applies.
+\end{proof}
+
+All \(k\) vertices now have multiplicity \(k-1\), so one may also
+add a general line through any chosen subset of these vertices,
+one per vertex. This proves the first finite interval of
+Theorem~\ref{thm:main}.
+
+\section{Repeated additions on parallel lines}
+
+Use an affine chart with \(N\) distinct fixed vertical lines
+\(X_i=\{x=a_i\}\), indexed by \(i\in\mathbb Z/N\mathbb Z\).
+Suppose the current arrangement contains these lines and has points
+\(P_i=(a_i,b_i)\) of multiplicity \(N+1\).
+Require the \(b_i\) to be distinct and the points
+\((a_{\sigma(i)},b_i)\) to have no collinear triple for each
+permutation \(\sigma\). These are finitely many nonvanishing conditions
+on the ordinates, each satisfied generically. We can start with the
+arrangement of Corollary~\ref{cor:complete}.
+
+Through each \(P_i\) add a line with a freely chosen slope \(u_i\).
+Denote the line and its other intersections with the vertical lines by
+\begin{equation}\label{eq:points}
+ F_i:\ y=b_i+u_i(x-a_i),\qquad
+ Q_{i,s}=F_i\cap X_{i+s}\quad (1\le s\le N-1).
+\end{equation}
+For each \(s\), the \(N\) points \(Q_{i,s}\) form a new set of double
+points. We call the \(G\) joins within this set layer \(s\).
+A complete round adds the \(N\) lines \(F_i\) followed by all \(N-1\)
+layers. The main issue is the dependence between the layers, since
+the same slope \(u_i\) occurs in all of them.
+
+\begin{lemma}\label{lem:generic}
+For general slopes in \eqref{eq:points}, all new lines are distinct
+and different from the old lines. The only points of multiplicity at
+least three involving a new line are the \(P_i\) and the \(Q_{i,s}\).
+At \(P_i\) the only new line is \(F_i\), and at \(Q_{i,s}\) the
+incident lines are \(F_i,X_{i+s}\) and the \(N-1\) prescribed joins.
+\end{lemma}
+
+\begin{proof}
+It is enough to exclude identities in the independent variables \(u_i\).
+The \(F_i\) by themselves give general additions through the marked
+points. Each \(Q_{i,s}\) varies freely on its vertical line. These
+points are distinct and avoid all old singular points. A join with
+labels \(i,j\) has two independent ordinates on distinct verticals,
+so it varies over a dense set of lines. In particular it avoids every
+fixed old singular point. It contains no other marked \(Q\). For a
+third label vary its slope, and for label \(i\) or \(j\) in another
+layer vary the opposite endpoint of the join. This also proves
+distinctness of the joins.
+
+If a triple involves \(F_i\) and a join with label \(i\), their
+intersection is a prescribed endpoint, and we have accounted for
+all lines through it. Otherwise, for a triple involving \(F_i\),
+the other two lines are independent of \(u_i\). Their intersection
+would have to be \(P_i\). This leaves triples consisting of two
+joins and an old line, or of three joins.
+
+Whenever a label occurs in only one of the joins in the triple,
+vary its slope. The corresponding join describes a pencil through its
+other endpoint, so a persistent concurrence must be at that endpoint.
+By the preceding observations this is a prescribed incidence.
+Three cases remain.
+
+\medskip
+\noindent\textit{Two joins on the same pair of labels and an old line.}
+Put \(p=a_i,\ q=a_j\). Write \(a,b\) for the respective abscissae of
+the two endpoints on \(F_i,F_j\) in one layer, and \(c,d\) for those
+in the other. We have \(a\ne c,\ b\ne d,\ a\ne b,\ c\ne d\).
+In coordinates \([x:y:z]\) the first join has equation
+\begin{equation}\label{eq:line}
+ y=\lambda\bigl(b_i+(a-p)u_i\bigr)
+   +\mu\bigl(b_j+(b-q)u_j\bigr),\qquad
+ \lambda=\frac{bz-x}{b-a},\quad \mu=\frac{x-az}{b-a}.
+\end{equation}
+Write \(\lambda',\mu'\) for the analogous weights with \(c,d\).
+The coefficient of \(u_i^2\) in the determinant of the three line
+equations is, up to a nonzero scalar, the determinant of \(bz-x\),
+\(dz-x\) and the old equation. Its vanishing forces the old equation
+to involve only \(x,z\). Thus at a fixed \([x:z]\), possibly with
+\(z=0\), the two expressions for \(y\) must agree identically.
+Comparison of coefficients gives
+\[
+ \lambda(a-p)=\lambda'(c-p),\qquad
+ \mu(b-q)=\mu'(d-q).
+\]
+Adding and using \(\lambda a+\mu b=\lambda'c+\mu'd=x\) gives
+\(\lambda p+\mu q=\lambda'p+\mu'q\). Both sums of weights equal
+\(z\), and \(p\ne q\), so the weights agree separately.
+The two displayed equations now force both weights to vanish, which
+is impossible.
+
+\medskip
+\noindent\textit{Three joins on the same pair of labels.}
+The three abscissae on each \(F_i,F_j\) are distinct.
+A common point of the joins lies off both lines, so projection from
+it induces a projectivity from \(F_i\) to \(F_j\) fixing their
+intersection. In abscissa coordinates this is the unique projectivity
+carrying the first ordered triple of abscissae to the second. It is
+independent of \(u_i,u_j\) and is not the identity, since corresponding
+abscissae differ. But the abscissa of \(F_i\cap F_j\) varies with
+the slopes. A nonidentity projectivity has at most two fixed points.
+
+\medskip
+\noindent\textit{Three joins with labels forming a triangle.}
+This is the only remaining pattern since each label occurs at least
+twice. A common endpoint of two joins has already been treated, so
+assume the three layers are distinct. Write the labels as \(i,j,h\).
+The coefficient of \(u_i^2\) in the determinant of the joins
+\(ij,ih,jh\) vanishes only if the abscissae at the two endpoints
+opposite \(i\) agree. Indeed the two coefficient rows are multiples
+of vertical equations by \eqref{eq:line}, and the third row has
+\(y\)-coefficient one. Applying this also to \(j,h\) forces the
+ordered pairs of endpoint abscissae to have the form
+\[
+ ij:(a,b),\qquad ih:(c,b),\qquad jh:(c,a)
+\]
+with \(a,b,c\) distinct.
+
+Set \(p=a_i,\ q=a_j\). In all three equations the \(u_i\)-terms
+are multiples of \(bz-x\), and the \(u_j\)-terms are multiples of
+\(az-x\). These two forms and \(y\) give a basis of linear forms.
+On dividing each column of slope coefficients by its nonzero entry
+in the second or third row, respectively, the vanishing of the
+\(u_i u_j\)-coefficient becomes
+\[
+ \det\begin{pmatrix}1&A&B'\\1&1&0\\1&0&1\end{pmatrix}=0,\qquad
+ A=\frac{(a-p)(b-c)}{(b-a)(c-p)},\qquad
+ B'=\frac{(b-q)(a-c)}{(a-b)(c-q)}.
+\]
+But
+\[
+ A+B'-1=\frac{(a-c)(b-c)}{b-a}
+ \left(\frac1{c-p}-\frac1{c-q}\right)\ne0 .
+\]
+Here \(c\ne p,q\) since no marked endpoint is the initial point
+of its line. This excludes the last possible identity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The \(N\) lines \(F_i\) preserve \eqref{eq:good} one at a time.
+For each layer the determinant in Theorem~\ref{thm:joins} is nonzero
+for general slopes. Indeed, at \(u_i=0\) for all \(i\), its points
+are \((a_{i+s},b_i)\) with vertical and horizontal old directions.
+Our initial conditions on the ordinates guarantee noncollinearity
+of every triple here. This specialization is used only in the local
+determinant, so coincident lines elsewhere at the special value are
+irrelevant. By Lemma~\ref{lem:generic} all layers can therefore be
+added successively, preserving \eqref{eq:good}.
+
+Each layer produces \(N\) points of multiplicity \(N+1\), one on
+each vertical. For any one layer, the map from the slopes to the
+ordinates of these \(N\) points is invertible affine linear, up to
+reordering, since every \(a_{i+s}-a_i\) is nonzero. We may thus
+impose the same initial conditions on the last layer and repeat.
+All conditions in a round are finitely many nonempty Zariski open
+conditions on affine space. They can be met over \(\Q\) at every
+finite stage, starting with rational general points.
+
+Let \(R=N+(N-1)G\) be the number of new lines in a complete round.
+After \(t\ge0\) complete rounds and the first \(s\) layers of the
+next round, where \(1\le s\le N-1\), the degree and the number of
+available points of multiplicity \(N+1\) are respectively
+\[
+ d_{t,s}=B+tR+N+sG,\qquad h_{t,s}=2+tN(N-2)+sN .
+\]
+Indeed each round uses \(N\) available points and produces \(N(N-1)\).
+The first round starts with \(N+2\) points. By making single
+additions at the end we obtain all degrees in
+\([d_{t,s},d_{t,s}+h_{t,s}]\), proving \eqref{eq:early}.
+
+Within a round the next left endpoint is \(G\) units away.
+At \(s=\lfloor N/2\rfloor\) we already have \(sN\ge G\).
+From the last layer to the first of the next round the gap is
+\(N+G\), at most \(2+N(N-1)\) for \(N\ge3\).
+Every layer after the first complete round has at least
+\(2+N(N-1)\) available points. Hence the intervals overlap from
+the degree in \eqref{eq:main} onwards. Proposition~\ref{prop:criterion}
+proves maximality throughout.
+\end{proof}
+
+
+\section{Regular graphs and interpolation at roots of unity}
+\label{sec:regular}
+
+Put \(h=N-1=k-3\). A complete graph on \(N\) double points
+adds \(G\) lines. To change this increment in smaller steps, consider
+instead an \(h\)-regular simple graph on \(q\) double points, adding
+the \(hq/2\) lines corresponding to its edges. Each marked point
+still ends with multiplicity \(N+1\). If the only new incidences of
+multiplicity at least three are the prescribed ones, then
+\[
+ \Delta E=q\binom N2=N\frac{hq}{2}.
+\]
+Thus the local map from differentials on the joins to the new
+obstruction spaces is again square. We say that the graph has
+\emph{independent conditions} at the given points with the given
+old directions if this map is invertible. This is a local condition.
+In testing it we need only distinct directions at each marked point.
+In particular, extra concurrences away from these points in a
+specialization used to test independence are harmless.
+
+\begin{theorem}\label{thm:regular}
+Let \(p>h\) be an odd prime. If \(h\) is even put \(q=p\), and if
+\(h\) is odd put \(q=2p\). Let \(\zeta\) be a primitive \(q\)-th root
+of unity. Choose \(h\) nonidentity \(p\)-th roots in inverse pairs
+when \(h\) is even. When \(h\) is odd choose \(h-1\) such roots and
+adjoin \(-1\). Denote the resulting set by \(W\).
+
+The graph on \(\mathbb Z/q\mathbb Z\) in which \(i\) and \(j\) are
+adjacent exactly when \(\zeta^{i-j}\in W\) has independent conditions
+at
+\[
+ P_i=(\zeta^i,\zeta^{-i})
+\]
+with vertical and horizontal old directions at every \(P_i\).
+\end{theorem}
+
+We prove the arithmetic part first. All polynomial degrees in two
+variables below are total degrees.
+
+\begin{lemma}\label{lem:roots}
+With \(h,p,W\) as in Theorem~\ref{thm:regular}, suppose \(P(a,z)\)
+is a complex polynomial of degree at most \(h-1\), and \(b\) is an
+integer. If
+\begin{equation}\label{eq:reciprocal}
+ P(a,z)=z^{b-a}P(a,1/z)
+ \quad (a=0,\ldots,h,\quad z\in W),
+\end{equation}
+then \(P=0\).
+\end{lemma}
+
+\begin{proof}
+A nontrivial kernel of this linear system would contain a nonzero
+polynomial with coefficients in the field of \(p\)-th roots of unity.
+At a prime above \(p\), scale by a coefficient of least valuation so
+that the reduction of \(P\) is nonzero. Write \(e=h\) for even \(h\)
+and \(e=h-1\) for odd \(h\).
+All \(e\) roots of order \(p\) reduce to \(1\). They give a zero of
+order at least \(e\) in the reduced identity. Indeed for each \(a\)
+one can first clear negative powers of \(z\) and divide by the monic
+product of the \(e\) linear factors before reduction. Hence, writing
+\(P\) also for the reduced polynomial,
+\[
+ z^{a-b}P(a,z)=P(a,1/z)\pmod{(z-1)^e}.
+\]
+Substitution \(z=\exp t\) in the truncated power series ring is
+valid since \(e<p\). For every odd \(j<e\),
+\begin{equation}\label{eq:odd}
+ [t^j]\exp\bigl((a-b)t/2\bigr)P(a,\exp t)=0
+ \quad(a=0,\ldots,h).
+\end{equation}
+
+Write \(P(a,1+u)=\sum_i d_i(a)u^i\) and set
+\[
+ M=\max_{d_i\ne0}(\deg d_i-i),\qquad
+ L=\max(0,-M),\qquad U=\left\lfloor\frac{h-1-M}{2}\right\rfloor .
+\]
+The coefficients \(D_i=[a^{M+i}]d_i(a)\) can be nonzero only for
+\(L\le i\le U\), since \(\deg d_i\le h-1-i\). At least one is
+nonzero. The expression on the left in \eqref{eq:odd} is a polynomial
+in \(a\) of degree at most \(M+j\). If \(M+j\le h\), its \(h+1\)
+distinct zeros force it to vanish identically. Taking its coefficient
+of \(a^{M+j}\) and multiplying by \(2^j j!\) gives
+\begin{equation}\label{eq:binomial}
+ \sum_{i=L}^U D_i\,2^i\,i!\binom ji=0
+ \quad(j\text{ odd},\quad L\le j\le\min(e-1,h-M)).
+\end{equation}
+Indeed the lowest term of \((\exp t-1)^i\) is \(t^i\).
+
+If \(h\) is even, there are at least \(U-L+1\) such odd integers.
+For \(M\ge1\) they are the odd integers at most \(h-M\), and for \(M\le0\)
+they are the odd integers in \([L,h-1]\). For odd \(h\) the same
+count holds when \(M\ge1\), since \(h-1\) is then even.
+On dividing each row by the nonzero product
+\(j(j-1)\cdots(j-L+1)\), the polynomials in the columns of
+\eqref{eq:binomial} have consecutive degrees \(0,\ldots,U-L\)
+and nonzero leading coefficients. The Vandermonde determinant
+contradicts the choice of \(M\). This proves the even case,
+including the assertion over the residue field for the collision
+of all \(h\) roots at \(1\).
+
+For \(h=2r+1\) we have proved \(M\le0\). Thus
+\(\deg d_i\le\min(i,2r-i)\le r\). The extra root \(-1\) forces
+\(P(a,-1)=0\) at the \(r+1\) values with \(a-b\) odd. It follows
+that \(P=(z+1)P_1\). Since \(z+1\) is a unit at \(1\), division
+gives the even case of the reduced identity, of order \(h-1\)
+and with \(b\) replaced by \(b-1\), using \(a=0,\ldots,h-1\).
+Hence \(P_1=0\), again a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:regular}]
+The construction of the polynomials \(A_i\) in the proof of
+Theorem~\ref{thm:joins} used only the \(h\) distinct incident
+directions at each vertex and the two old directions. Thus a
+nonzero compatible family would give a nonzero tuple of
+polynomials of degree at most \(h-1\) satisfying
+\eqref{eq:spline} on the edges. This linear system is invariant
+under cyclic rotation, acting on the plane by
+\((x,y)\mapsto(\zeta x,\zeta^{-1}y)\). Taking an eigenvector, we
+may assume
+\[
+ A_i(x,y)=\zeta^{si} A(\zeta^{-i}x,\zeta^i y)
+\]
+for some integer \(s\) and nonzero \(A\).
+
+On the edge \(ij\) put \(Z=\zeta^{i-j}\) and \(X=\zeta^{-i}x\).
+In the coordinates of vertex \(i\) the point on this edge is
+\((X,1+(1-X)Z)\). At vertex \(j\) the corresponding first
+coordinate is \(XZ\). Define
+\[
+ B(X,Z)=(X-1) A\bigl(X,1+(1-X)Z\bigr)
+       =\sum_{a=0}^h C_a(Z)X^a .
+\]
+The parameters of the two orientations are
+\(t=(X-1)/(Z^{-1}-1)\) and \(1-t=(XZ-1)/(Z-1)\).
+Consequently \eqref{eq:spline} gives
+\begin{equation}\label{eq:characters}
+ C_a(Z)=Z^{a-s-1}C_a(1/Z)\qquad(Z\in W).
+\end{equation}
+The coefficient of \((X-1)^j\) in \(B\) has degree less than \(j\)
+in \(Z\). In particular, as vectors of values on \(W\),
+\begin{equation}\label{eq:flag}
+ \sum_{a=0}^h\binom aj C_a \in V_j \qquad(0\le j<h),
+\end{equation}
+where \(V_j\) consists of evaluations of polynomials of degree
+less than \(j\), with \(V_0=0\).
+
+Regard the values \(C_a(Z)\) subject to \eqref{eq:characters} as
+the unknowns. Each inverse pair gives \(h+1\) unknowns and, for odd
+\(h\), the root \(-1\) contributes \((h+1)/2\). Thus their total
+number is \(h(h+1)/2=\sum_{j=0}^{h-1}(h-j)\), exactly the number of
+equations in \eqref{eq:flag}.
+
+To check independence of the rows, put
+\(H(z)=\prod_{Z\in W}(z-Z)\). With respect to the ordinary bilinear
+pairing of value vectors the annihilator of \(V_j\) is
+\[
+ \left\{\left(\frac{P_j(Z)}{H'(Z)}\right)_{Z\in W}:
+                 \deg P_j<h-j\right\}.
+\]
+This follows by taking the leading coefficient in Lagrange
+interpolation and comparing dimensions. Thus a relation among
+the rows gives a polynomial
+\[
+ P(a,z)=\sum_{j=0}^{h-1}\binom aj P_j(z),\qquad \deg P<h,
+\]
+for which the coefficients \(P(a,Z)/H'(Z)\) annihilate the vectors
+in \eqref{eq:characters}, separately for each \(a\).
+Since \(H(z)=z^hH(1/z)\), we have \(H'(Z)=-Z^{h-2}H'(1/Z)\).
+The condition for a pair is therefore
+\[
+ Z^{a-s-1}\frac{P(a,Z)}{H'(Z)}+
+ \frac{P(a,1/Z)}{H'(1/Z)}=0,
+\]
+and the same equation holds for \(-1\), where it is either vacuous
+or twice the required vanishing. This is precisely
+\eqref{eq:reciprocal} with \(b=h+s-1\).
+Lemma~\ref{lem:roots} gives \(P=0\), so every \(P_j=0\).
+The square system has only the zero solution. Since each \(C_a\)
+has degree at most \(h-1\), vanishing on \(W\) gives \(B=0\),
+contradicting \(A\ne0\).
+\end{proof}
+
+\section{Realizing the marked points in a complete arrangement}
+\label{sec:realize}
+
+A set of \(q\) prescribed double points with vertical and horizontal
+old directions might appear to require \(2q\) old lines in just those
+two directions. The following lemma realizes the required local
+data by specialization inside the complete arrangement on far fewer
+than \(q\) vertices. This permits us to use the original \(k\) vertices
+even when the number of marked double points exceeds \(k\).
+
+\begin{lemma}\label{lem:realize}
+Let \(q_1,\ldots,q_m\) be orders as in Theorem~\ref{thm:regular},
+with the same \(h=k-3\). Write \(q=\sum_\nu q_\nu\).
+For each \(\nu\), let \(t_\nu\) be the smallest power of two with
+\(t_\nu^4\ge q_\nu\). If
+\begin{equation}\label{eq:cost}
+ 4\sum_\nu t_\nu^3\le k ,
+\end{equation}
+then the arrangement of Corollary~\ref{cor:complete} on \(k\)
+general vertices extends to a maximal Tjurina arrangement of degree
+\(B+hq/2\) and minimal relation degree \(B+hq/2-k\).
+All original vertices and \(q\) additional points have multiplicity
+\(N+1\).
+\end{lemma}
+
+\begin{proof}
+We first describe how to choose the old lines for one component
+of size \(q_\nu\), writing \(t=t_\nu\).
+Use a bipartite graph of Wenger type \cite{W}, with the two parts
+copies of \(\mathbb F_t^3\). Its vertices
+\(u=(u_1,u_2,u_3)\), \(v=(v_1,v_2,v_3)\) are joined when
+\[
+ u_2+v_2=u_1v_1,\qquad u_3+v_3=u_1^2v_1.
+\]
+Each choice of \((u_1,u_2)\) and \((v_1,v_3)\) determines one edge.
+Moreover, any set of at most six edges is a forest. Indeed, in a
+cycle of length \(2l\) with \(l=2\) or \(3\), consecutive vertices
+in the same part have different first coordinates, as a neighbor
+and a first coordinate determine a vertex. Thus the \(l\) first
+coordinates \(x_i\) on the left are distinct. If \(y_{i-1},y_i\)
+are the first coordinates of the neighbors of the \(i\)-th left
+vertex in the cycle, summation of differences gives
+\[
+ \sum_i (y_i-y_{i-1})(1,x_i,x_i^2)=0 .
+\]
+This contradicts the Vandermonde determinant.
+
+Number the pairs \((u_1,u_2)\) and \((v_1,v_3)\) independently by
+\(0,\ldots,t^2-1\). Given \(0\le i<q_\nu\), write \(i=t^2 r+s\)
+with \(0\le s<t^2\), and use the edge corresponding to the numbers
+\(r,s\). Use disjoint copies of these bipartite graphs for the
+different components. For each vertex \(w\) of their union take
+two distinct original vertices \(U_w,V_w\) of the complete
+arrangement, all choices disjoint. This accounts for
+\eqref{eq:cost}. For a chosen edge \(uv\) define the marked point
+\[
+ Q_i=U_uU_v\cap V_uV_v ,
+\]
+suppressing the component in the notation. These are double points
+of the general arrangement. Add the joins between them prescribed
+within each component by Theorem~\ref{thm:regular}.
+
+\medskip
+\noindent\textit{Incidences.}
+Any at most six marked points vary as general points of the plane.
+In fact, for their forest of edges one may start with a root in each
+tree and choose its two original vertices freely. For each edge to
+a child the two original vertices at the child can be chosen on the
+lines from the corresponding parent vertices to an arbitrary general
+target point. Equivalently, removal of a leaf leaves the remaining
+points fixed and allows the point of the leaf edge to move freely.
+Thus no three marked points are collinear, and three new joins have
+no unprescribed concurrence.
+
+We check the mixed triples too. For a marked point from a leaf
+edge, moving just one of the two original vertices at the leaf
+allows that point to vary on its other old supporting line. Its
+partner in a new join lies off that line since the partner is a
+different double point with different supports. Hence the join
+moves in a pencil through its partner.
+
+For two new joins with a common endpoint, the only old lines
+through the endpoint are its two supports. For disjoint joins, the
+four corresponding forest edges have at least two leaves, providing
+at least four original vertices attached to leaves. An old line
+uses only two original vertices. Moving a remaining leaf vertex
+varies one join in a pencil, keeping the other join and the old line
+fixed. A persistent concurrence is impossible since the pencil
+center lies off the other join.
+
+For one join and two old lines, suppose their old intersection is
+different from the two endpoints. The same argument works when any
+original vertex at a leaf is unused by the two old lines. The only
+remaining case is when the two forest edges share a vertex \(u\),
+with other ends \(v,w\), and all four original vertices at \(v,w\)
+are used. Now vary \(U_u\), keeping the two old lines fixed.
+The marked points can be varied independently along \(V_uV_v\)
+and \(V_uV_w\). Indeed, for prescribed general positions on these
+two lines, intersect the lines joining those positions to \(U_v\)
+and \(U_w\), respectively, to recover \(U_u\). Their join therefore
+avoids the fixed intersection for a general choice.
+This verifies all the incidences.
+
+\medskip
+\noindent\textit{Independence.}
+For a component of order \(q_\nu\) let \(\zeta\) have that order.
+For vertices on the left, with number \(r\) as above, put
+\(\alpha=\zeta^{t^2r}\), and on the right, with number \(s\),
+put \(\beta=\zeta^{-s}\).
+Specialize the original vertices in homogeneous coordinates to
+\[
+\begin{array}{ll}
+ U_u=(\epsilon\alpha:1:0), & U_v=(0:1:-\epsilon\beta),\\
+ V_u=(1:\epsilon\alpha^{-1}:0), & V_v=(1:0:-\epsilon\beta^{-1}).
+\end{array}
+\]
+As \(\epsilon\) tends to zero, the two supports for \(i=t^2r+s\)
+tend respectively to \(x=\zeta^i z\) and \(y=\zeta^{-i}z\).
+For example the first equation before passage to the limit is
+\(x-\epsilon\alpha y-(\alpha/\beta)z=0\).
+Thus the local determinant for the component tends, in regular
+local coordinates for the lines, to a nonzero value by
+Theorem~\ref{thm:regular}. Coincidences among the original vertices
+in this test do not affect the indicated support lines for
+\(\epsilon\ne0\), or the limiting local map.
+Consequently the determinant is nonzero for general original
+vertices. This holds simultaneously for every component, since
+there are finitely many nonempty open conditions on an irreducible
+parameter space.
+
+The new local map is a direct sum over the components. The argument
+of Theorem~\ref{thm:joins} and the count at the start of
+Section~\ref{sec:regular} prove \eqref{eq:good}. The choices can be
+made rational since the general-position and determinant conditions
+are open, and the rational points of the parameter space are
+Zariski dense.
+\end{proof}
+
+\section{The quadratic range}
+
+\begin{proof}[Proof of Theorem~\ref{thm:quadratic}]
+Set \(\delta=1\) for even \(h\), and \(\delta=2\) for odd \(h\).
+Let \(m_0\) be the first odd integer at least \(3h+20h^{2/3}\).
+For all sufficiently large \(h\), every odd integer
+\[
+ m_0\le m\le m_0+2h
+\]
+is the sum of three primes \(p_1,p_2,p_3\), each at distance at
+most \(m^{2/3}\) from \(m/3\), by the almost-equal-summands theorem
+of Matomäki, Maynard and Shao \cite[Theorem~1.1]{MMS}.
+Since \(m\le6h\) for large \(h\), each prime is greater than \(h\).
+Apply Lemma~\ref{lem:realize} to \(q_i=\delta p_i\).
+Condition \eqref{eq:cost} holds uniformly in this interval, since
+\(t_i<2q_i^{1/4}\) and its left side is \(O(h^{3/4})\).
+
+This gives degree \(B+\delta hm/2\) and \(k+\delta m\) available
+points. The original \(k\) vertices are unchanged and general, so
+we can apply \eqref{eq:points} using just one layer in each round.
+The argument of Lemma~\ref{lem:generic} allows any fixed old
+arrangement with the specified vertical lines and marked points.
+Each round uses \(N\) available points, produces \(N\) more, and
+increases the degree by
+\[
+ T=N+G=\frac{(h+1)(h+2)}2.
+\]
+After any number \(j\ge0\) of rounds we may add a line through each
+of any subset of the available points. We therefore realize every
+integer in
+\[
+ [B+\delta hm/2+jT,\ B+\delta hm/2+jT+k+\delta m].
+\]
+As \(m\) increases by two, the left endpoint increases by
+\(\delta h\), less than the length of the interval.
+The total shift in the left endpoints is \(\delta h^2\ge T\)
+for large \(h\). Thus successive values of \(j\) also give
+overlapping intervals. Every degree from
+\[
+ B+\delta hm_0/2
+ =\frac{1+3\delta}{2}k^2+O(k^{5/3})
+\]
+onwards occurs. All choices in the repeated additions may again be
+made over \(\Q\). For the finitely many smaller values of \(k\),
+use Theorem~\ref{thm:main} when \(k\ge5\) and \cite[Theorem A]{St}
+for \(2\le k\le4\). Increasing the absolute constant \(C\) to
+cover those finitely many thresholds proves the first assertion.
+\end{proof}
+\section*{Acknowledgment}
+I left the choice of subject open and asked that priority be given
+to a recognized problem on which substantial progress was possible.
+This led to the study of a uniform range in the Dimca--Sticlaru
+conjecture. Astra, an AI assistant from OpenAI, identified the
+problem, developed the interpolation argument and the constructions,
+proved the independence and incidence statements, checked examples
+by exact computation and drafted the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{ADS}
+T. Abe, A. Dimca and G. Sticlaru,
+Addition--deletion results for the minimal degree of logarithmic
+derivations of hyperplane arrangements and maximal Tjurina line
+arrangements, \emph{J. Algebraic Combin.} \textbf{54} (2021), 739--766.
+\bibitem{DS}
+A. Dimca and G. Sticlaru,
+Jacobian syzygies, Fitting ideals, and plane curves with maximal
+global Tjurina numbers, \emph{Collect. Math.} \textbf{73} (2022),
+391--409. \href{https://arxiv.org/abs/1901.05915}{arXiv:1901.05915}.
+\bibitem{DPW}
+A. A. du Plessis and C. T. C. Wall,
+Application of the theory of the discriminant to highly singular
+plane curves, \emph{Math. Proc. Cambridge Philos. Soc.} \textbf{126}
+(1999), 259--266.
+\bibitem{MMS}
+K. Matomäki, J. Maynard and X. Shao,
+Vinogradov's theorem with almost equal summands,
+\emph{Proc. Lond. Math. Soc.} (3) \textbf{115} (2017), 323--347.
+\href{https://arxiv.org/abs/1610.02017}{arXiv:1610.02017}.
+\bibitem{St}
+G. Sticlaru, Maximal Tjurina line arrangements: pencils, direction
+hubs and the Dimca--Sticlaru conjecture for \(d-r\le40\),
+\href{https://arxiv.org/abs/2612.21035}{arXiv:2612.21035} (2026).
+\bibitem{W}
+R. Wenger, Extremal graphs with no \(C^4\)'s, \(C^6\)'s, or
+\(C^{10}\)'s, \emph{J. Combin. Theory Ser. B} \textbf{52} (1991),
+113--116.
+\end{thebibliography}
+\end{document}
+

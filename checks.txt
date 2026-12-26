@@ -1,0 +1,19 @@
+k=5 rounds=2 d=28 incidence=OK local_ranks=[12, 12, 12, 12, 12] Jacobian(d,rank)=[(10, 45), (16, 198)]
+k=6 rounds=2 d=59 incidence=OK local_ranks=[36, 36, 36, 36, 36, 36, 36] Jacobian(d,rank)=[(15, 135), (25, 570)]
+k=7 rounds=2 d=111 incidence=OK local_ranks=[80, 80, 80, 80, 80, 80, 80, 80, 80] Jacobian(d,rank)=[(21, 315)]
+k=8 rounds=2 d=190 incidence=OK local_ranks=[150, 150, 150, 150, 150, 150, 150, 150, 150, 150, 150] Jacobian(d,rank)=[(28, 630)]
+k=9 rounds=2 d=302 incidence=OK local_ranks=[252, 252, 252, 252, 252, 252, 252, 252, 252, 252, 252, 252, 252] Jacobian(d,rank)=[]
+k=10 rounds=2 d=453 incidence=OK local_ranks=[392, 392, 392, 392, 392, 392, 392, 392, 392, 392, 392, 392, 392, 392, 392] Jacobian(d,rank)=[]
+k=11 rounds=2 d=649 incidence=OK local_ranks=[] Jacobian(d,rank)=[]
+k=12 rounds=1 d=481 incidence=OK local_ranks=[] Jacobian(d,rank)=[]
+cyclic h=2 prime=3 q=3 reduction=3001 P=all-3-OK local_rank=12
+cyclic h=3 prime=5 q=10 reduction=10061 P=all-10-OK local_rank=90
+cyclic h=4 prime=5 q=5 reduction=5011 P=all-5-OK local_rank=80
+cyclic h=5 prime=7 q=14 reduction=14029 P=all-14-OK local_rank=350
+cyclic h=6 prime=7 q=7 reduction=7001 P=all-7-OK local_rank=252
+cyclic h=7 prime=11 q=22 reduction=22067 P=all-22-OK local_rank=1078
+cyclic h=8 prime=11 q=11 reduction=11177 P=all-11-OK local_rank=skipped
+cyclic h=9 prime=11 q=22 reduction=22067 P=all-22-OK local_rank=skipped
+cyclic h=10 prime=11 q=11 reduction=11177 P=all-11-OK local_rank=skipped
+cyclic h=11 prime=13 q=26 reduction=26053 P=all-26-OK local_rank=skipped
+Wenger F_2: 32 original + 16 marked points, 616 lines, all incidences OK
